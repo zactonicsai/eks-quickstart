@@ -1,13 +1,26 @@
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.5"
+    }
+
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 3.2"
+    }
+  }
+}
+
+# Docker Desktop
 provider "docker" {
-  # Mac/Linux: unix socket. Windows: npipe:////./pipe/docker_engine
   host = var.docker_host
 }
 
+# Local kind Kubernetes cluster
 provider "kubernetes" {
-  # Your normal kubeconfig file, pointed at Docker Desktop's cluster.
-  # Find the right context name with:  kubectl config get-contexts
-  #   kubeadm (single-node) mode -> "docker-desktop"
-  #   kind (multi-node) mode     -> usually "desktop" or "kind-desktop"
-  config_path    = var.kubeconfig_path
-  config_context = var.kube_context
+  config_path    = pathexpand("~/.kube/config")
+  config_context = "kind-desktop-lab"
 }

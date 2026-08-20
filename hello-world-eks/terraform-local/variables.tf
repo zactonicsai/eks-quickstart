@@ -12,7 +12,7 @@ variable "kubeconfig_path" {
 variable "kube_context" {
   description = "kubectl context for Docker Desktop's cluster (see: kubectl config get-contexts)"
   type        = string
-  default     = "docker-desktop"
+  default     = "desktop-lab "
 }
 
 variable "image_name" {
