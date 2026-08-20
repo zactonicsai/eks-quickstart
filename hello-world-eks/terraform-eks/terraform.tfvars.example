@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and fill in YOUR values.
+
+region          = "us-east-1"
+cluster_name    = "my-existing-eks-cluster"
+node_group_name = "my-existing-node-group"
+
+# Public subnets if you want a public website. Must be in the cluster's VPC.
+subnet_ids = ["subnet-0aaa111111111aaaa", "subnet-0bbb222222222bbbb"]
+
+internet_facing   = true
+use_lb_controller = false # set true if aws-load-balancer-controller is installed
+
+image_tag = "v1"
+replicas  = 2

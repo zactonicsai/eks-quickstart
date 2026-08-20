@@ -1,0 +1,10 @@
+{
+  "name": "hello-world-web",
+  "version": "1.0.0",
+  "description": "Tiny hello world web server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

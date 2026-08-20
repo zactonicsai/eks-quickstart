@@ -1,0 +1,24 @@
+# Docker Compose file for local development.
+# NOTE: modern Compose does NOT need a "version:" line anymore - it is ignored.
+
+services:
+  web:
+    # Build the image from the ./app folder using its Dockerfile.
+    build:
+      context: ./app
+    image: hello-world-web:local
+    container_name: hello-world-web
+    ports:
+      # "host:container" -> open http://localhost:8080 to reach port 3000 inside
+      - "8080:3000"
+    environment:
+      PORT: "3000"
+      GREETING: "Hello World from Docker Compose"
+    restart: unless-stopped
+    healthcheck:
+      # Compose asks the container "are you ok?" every 10 seconds.
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

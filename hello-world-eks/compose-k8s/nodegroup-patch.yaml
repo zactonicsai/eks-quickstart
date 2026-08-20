@@ -1,0 +1,44 @@
+# Kustomize patch: takes the Deployment that Compose Bridge generated from
+# docker-compose.yml and pins it to our local "node group", the same way the
+# Terraform module does.
+#
+# Use it by adding these lines to the generated kustomization.yaml:
+#
+#   patches:
+#     - path: ../../compose-k8s/nodegroup-patch.yaml
+#       target:
+#         kind: Deployment
+#         name: web
+#
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  template:
+    spec:
+      nodeSelector:
+        eks.amazonaws.com/nodegroup: local-node-group
+      containers:
+        - name: web
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
