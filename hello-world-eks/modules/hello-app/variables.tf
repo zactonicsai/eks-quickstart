@@ -4,7 +4,7 @@
 
 variable "namespace" {
   type    = string
-  default = "hello-world"
+  default = "hello-world2"
 }
 
 variable "app_name" {

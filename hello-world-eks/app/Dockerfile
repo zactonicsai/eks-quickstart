@@ -16,7 +16,7 @@ COPY server.js ./
 
 # Run as a non-root user. The node image already has a user called "node".
 # Running as root inside a container is a security bad habit.
-USER node
+USER 1000:1000
 
 # Documentation for humans and tools: this app talks on port 3000.
 EXPOSE 3000

@@ -4,3 +4,5 @@ hello-world-eks/terraform-local/.terraform.tfstate.lock.info
 hello-world-eks/terraform-local/terraform.tfstate.backup
 hello-world-eks/terraform-local/terraform.tfstate
 hello-world-eks/terraform-local/.terraform.tfstate.lock.info
+hello-world-eks/terraform-local/terraform.tfstate
+hello-world-eks/terraform-local/terraform.tfstate
